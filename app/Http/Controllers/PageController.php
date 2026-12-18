@@ -20,8 +20,8 @@ class PageController extends Controller
             'heroStats' => config('uac.hero_stats'),
             'mission' => config('uac.mission'),
             'vision' => config('uac.vision'),
-            'partners' => config('uac.partners.sponsors'),
-            'prospectivePartners' => config('uac.partners.prospective'),
+            // The home page shows the partner and the sponsors in one block.
+            'partners' => array_merge(config('uac.partners.partners'), config('uac.partners.sponsors')),
         ]);
     }
 
