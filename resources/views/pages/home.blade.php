@@ -257,42 +257,9 @@
                 align="center"
             />
 
-            <div class="grid gap-6 md:grid-cols-3">
+            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($partners as $partner)
-                    <div class="academic-card flex min-h-40 items-center justify-center p-6 text-center">
-                        <div>
-                            <x-i18n :text="$partner['type']" tag="p" class="text-xs uppercase tracking-[0.22em] text-muted" />
-                            <h3 class="mt-3 text-2xl">{{ $partner['name'] }}</h3>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    <section class="section-shell">
-        <div class="container-shell space-y-10">
-            <x-section-title
-                :eyebrow="ui('pages.home.prospective_eyebrow')"
-                :title="ui('pages.home.prospective_title')"
-                :description="ui('pages.home.prospective_description')"
-                align="center"
-            />
-
-            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                @foreach ($prospectivePartners as $partner)
-                    <div class="academic-card flex min-h-40 flex-col items-center justify-center gap-4 p-6 text-center">
-                        <x-i18n
-                            :text="$partner['name']"
-                            tag="img"
-                            target="alt"
-                            src="{{ asset($partner['logo']) }}"
-                            loading="lazy"
-                            decoding="async"
-                            class="h-16 w-auto max-w-[11rem] object-contain"
-                        />
-                        <x-i18n :text="$partner['name']" tag="p" class="text-sm font-medium leading-6 text-primary" />
-                    </div>
+                    <x-partner-card :partner="$partner" />
                 @endforeach
             </div>
         </div>

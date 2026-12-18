@@ -6,9 +6,9 @@ return [
         'short_name' => 'UAC Japan',
         'domain' => 'uacjp.uz',
         'tagline' => [
-            'en' => 'Connecting Uzbek scholars, researchers, and academic partners across Japan.',
-            'uz' => 'Yaponiyadagi özbek olimlari, tadqiqotçilari va akademik hamkorlarini bir-biriga boğlaydi.',
-            'ja' => '日本各地のウズベキスタン人研究者・学者・学術パートナーをつなぐ。',
+            'en' => 'Connecting Uzbek students, researchers, and academic partners across Japan.',
+            'uz' => 'Yaponiyadagi özbek talabalari, tadqiqotçilari va akademik hamkorlarini bir-biriga boğlaydi.',
+            'ja' => '日本各地のウズベキスタン人留学生・研究者・学術パートナーをつなぐ。',
         ],
         'description' => [
             'en' => 'A professional academic community platform for Uzbek students, researchers, alumni, and institutional partners in Japan.',
@@ -738,72 +738,45 @@ return [
         ],
     ],
 
+    // The confirmed list the client sent on 2026-12-18: one partner and two
+    // sponsors. The earlier placeholder sponsors, academic networks and
+    // "prospective partner" institutions were removed at their request.
     'partners' => [
-        'sponsors' => [
-            ['name' => 'Academic Bridges Foundation', 'type' => ['en' => 'Sponsor', 'uz' => 'Homiy', 'ja' => 'スポンサー'], 'description' => ['en' => 'Supports scholar mobility and student-facing academic initiatives.', 'uz' => 'Olimlar mobilligini va talabalarga yönaltirilgan ilmiy taşabbuslarni qöllab-quvvatlaydi.', 'ja' => '研究者の流動性と学生向けの学術イニシアチブを支援します。']],
-            ['name' => 'Future Research Lab', 'type' => ['en' => 'Sponsor', 'uz' => 'Homiy', 'ja' => 'スポンサー'], 'description' => ['en' => 'Provides outreach support for seminars and collaboration sessions.', 'uz' => 'Seminar va hamkorlik sessiyalari uçun tarğibot yordamini taqdim etadi.', 'ja' => 'セミナーや協力セッションのためのアウトリーチ支援を提供します。']],
-            ['name' => 'Japan-Uzbek Innovation Forum', 'type' => ['en' => 'Sponsor', 'uz' => 'Homiy', 'ja' => 'スポンサー'], 'description' => ['en' => 'Connects researchers with innovation and policy stakeholders.', 'uz' => 'Tadqiqotçilarni innovatsiya va siyosat manfaatdor tomonlari bilan boğlaydi.', 'ja' => '研究者をイノベーションおよび政策の関係者と結びつけます。']],
-        ],
-        'networks' => [
-            ['name' => 'Japanese Universities Network', 'type' => ['en' => 'Academic Network', 'uz' => 'Ilmiy tarmoq', 'ja' => '学術ネットワーク'], 'description' => ['en' => 'A growing set of universities connected through regional chapter activities.', 'uz' => 'Mintaqaviy bölim faoliyati orqali boğlangan, ösib borayotgan universitetlar töplami.', 'ja' => '地域支部の活動を通じてつながる、拡大する大学群。']],
-            ['name' => 'Research Institutes Alliance', 'type' => ['en' => 'Research Institute', 'uz' => 'Tadqiqot instituti', 'ja' => '研究機関'], 'description' => ['en' => 'Supports interdisciplinary engagement and applied research cooperation.', 'uz' => 'Fanlararo hamkorlik va amaliy tadqiqot kooperatsiyasini qöllab-quvvatlaydi.', 'ja' => '学際的な関与と応用研究協力を支援します。']],
-            ['name' => 'International Scholar Partners', 'type' => ['en' => 'International Partner', 'uz' => 'Xalqaro hamkor', 'ja' => '国際パートナー'], 'description' => ['en' => 'Collaborates on knowledge-sharing, outreach, and mobility opportunities.', 'uz' => 'Bilim almaşiş, tarğibot va mobillik imkoniyatlari böyiça hamkorlik qiladi.', 'ja' => '知識共有、アウトリーチ、流動性の機会に関して協力します。']],
-        ],
-        'prospective' => [
+        'partners' => [
             [
                 'name' => [
                     'en' => 'Embassy of the Republic of Uzbekistan in Japan',
                     'uz' => 'Özbekiston Respublikasining Yaponiyadagi elçixonasi',
                     'ja' => '在日ウズベキスタン共和国大使館',
                 ],
-                'type' => ['en' => 'Diplomatic Mission', 'uz' => 'Diplomatik vakolatxona', 'ja' => '外交使節団'],
+                'type' => ['en' => 'Partner', 'uz' => 'Hamkor', 'ja' => 'パートナー'],
                 'logo' => 'images/partners/embassy-of-uzbekistan-japan.webp',
                 'description' => [
-                    'en' => 'Hosts community gatherings and supports academic and cultural initiatives of Uzbek scholars in Japan.',
-                    'uz' => 'Hamjamiyat uçraşuvlarini qabul qiladi hamda Yaponiyadagi özbek olimlarining ilmiy va madaniy taşabbuslarini qöllab-quvvatlaydi.',
-                    'ja' => 'コミュニティの集まりを受け入れ、日本におけるウズベキスタン人研究者の学術・文化活動を支援しています。',
+                    'en' => 'Hosts community gatherings and supports academic and cultural initiatives of Uzbek students and researchers in Japan.',
+                    'uz' => 'Hamjamiyat uçraşuvlarini qabul qiladi hamda Yaponiyadagi özbek talabalari va tadqiqotçilarining ilmiy va madaniy taşabbuslarini qöllab-quvvatlaydi.',
+                    'ja' => 'コミュニティの集まりを受け入れ、日本におけるウズベキスタン人留学生・研究者の学術・文化活動を支援しています。',
+                ],
+            ],
+        ],
+        'sponsors' => [
+            [
+                'name' => 'Global Silk Road',
+                'type' => ['en' => 'Sponsor', 'uz' => 'Homiy', 'ja' => 'スポンサー'],
+                'logo' => 'images/partners/global-silk-road.webp',
+                'description' => [
+                    'en' => 'Supports UAC Japan programs, community gatherings, and academic initiatives.',
+                    'uz' => 'UAC Japan dasturlari, hamjamiyat uçraşuvlari va ilmiy taşabbuslarini qöllab-quvvatlaydi.',
+                    'ja' => 'UAC Japanのプログラム、コミュニティの集まり、学術活動を支援しています。',
                 ],
             ],
             [
-                'name' => [
-                    'en' => 'Ministry of Higher Education, Science and Innovation of Uzbekistan',
-                    'uz' => 'Özbekiston Respublikasi Oliy taʼlim, fan va innovatsiyalar vazirligi',
-                    'ja' => 'ウズベキスタン共和国高等教育・科学・イノベーション省',
-                ],
-                'type' => ['en' => 'Government Institution', 'uz' => 'Davlat muassasasi', 'ja' => '政府機関'],
-                'logo' => 'images/partners/ministry-of-higher-education-uz.webp',
+                'name' => 'Baraka Group',
+                'type' => ['en' => 'Sponsor', 'uz' => 'Homiy', 'ja' => 'スポンサー'],
+                'logo' => 'images/partners/baraka-group.webp',
                 'description' => [
-                    'en' => 'Shapes higher education and research policy, and connects Uzbek universities with scholars abroad.',
-                    'uz' => 'Oliy taʼlim va ilm-fan siyosatini şakllantiradi hamda özbek universitetlarini xorijdagi olimlar bilan boğlaydi.',
-                    'ja' => '高等教育・研究政策を担い、ウズベキスタンの大学と海外の研究者をつなぎます。',
-                ],
-            ],
-            [
-                'name' => [
-                    'en' => '“Vatandoshlar” Public Foundation',
-                    'uz' => '“Vatandoşlar” jamoat fondi',
-                    'ja' => '「ヴァタンドシュラル」公共基金',
-                ],
-                'type' => ['en' => 'Public Foundation', 'uz' => 'Jamoat fondi', 'ja' => '公共基金'],
-                'logo' => 'images/partners/vatandoshlar-public-foundation.webp',
-                'description' => [
-                    'en' => 'Works with Uzbek communities abroad and supports compatriot initiatives, including academic networks.',
-                    'uz' => 'Xorijdagi özbek diasporasi bilan işlaydi va vatandoşlarning, jumladan ilmiy tarmoqlarning taşabbuslarini qöllab-quvvatlaydi.',
-                    'ja' => '海外のウズベキスタン人コミュニティと連携し、学術ネットワークを含む同胞の取り組みを支援しています。',
-                ],
-            ],
-            [
-                'name' => [
-                    'en' => 'WAYU — World Association of Uzbek Youth',
-                    'uz' => 'WAYU — Özbekiston Yoşlari Umumjahon Assotsiatsiyasi',
-                    'ja' => 'WAYU — ウズベキスタン青年世界協会',
-                ],
-                'type' => ['en' => 'Youth Association', 'uz' => 'Yoşlar assotsiatsiyasi', 'ja' => '青年協会'],
-                'logo' => 'images/partners/wayu-uzbekistan-youth-association.webp',
-                'description' => [
-                    'en' => 'Unites young Uzbeks worldwide through education, leadership, and international exchange programs.',
-                    'uz' => 'Dunyo böylab özbek yoşlarini taʼlim, liderlik va xalqaro almaşinuv dasturlari orqali birlaştiradi.',
-                    'ja' => '教育・リーダーシップ・国際交流のプログラムを通じて、世界中の若いウズベキスタン人をつないでいます。',
+                    'en' => 'Supports UAC Japan programs, community gatherings, and academic initiatives.',
+                    'uz' => 'UAC Japan dasturlari, hamjamiyat uçraşuvlari va ilmiy taşabbuslarini qöllab-quvvatlaydi.',
+                    'ja' => 'UAC Japanのプログラム、コミュニティの集まり、学術活動を支援しています。',
                 ],
             ],
         ],

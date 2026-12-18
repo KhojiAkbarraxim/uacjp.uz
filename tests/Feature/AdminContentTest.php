@@ -290,6 +290,41 @@ class AdminContentTest extends TestCase
             ->assertSee('Custom caption');
     }
 
+    /**
+     * The client asked for the ambassadors' Facebook/Instagram/Telegram links
+     * to be fillable from the admin panel, so a link saved on the form has to
+     * reach the member's card on the public page.
+     */
+    public function test_contact_links_saved_in_the_admin_reach_the_members_page(): void
+    {
+        $this->post(route('admin.members.store'), [
+            'name' => 'Link Probe',
+            'type' => 'Ambassador',
+            'facebook_url' => 'https://facebook.com/linkprobe',
+            'telegram_url' => 'https://t.me/linkprobe',
+        ])->assertRedirect(route('admin.members.index'));
+
+        $member = Member::where('name', 'Link Probe')->firstOrFail();
+
+        $this->assertSame('https://facebook.com/linkprobe', $member->facebook_url);
+        $this->assertNull($member->instagram_url);
+
+        $this->get('/members')->assertOk()
+            ->assertSee('https://facebook.com/linkprobe', false)
+            ->assertSee('https://t.me/linkprobe', false);
+    }
+
+    public function test_a_contact_link_that_is_not_a_url_is_rejected(): void
+    {
+        $this->post(route('admin.members.store'), [
+            'name' => 'Bad Link',
+            'type' => 'Ambassador',
+            'facebook_url' => 'not a url',
+        ])->assertSessionHasErrors('facebook_url');
+
+        $this->assertDatabaseMissing('members', ['name' => 'Bad Link']);
+    }
+
     protected function tearDown(): void
     {
         File::deleteDirectory(public_path('uploads/news'));

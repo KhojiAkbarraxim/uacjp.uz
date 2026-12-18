@@ -61,6 +61,23 @@
                 <p class="text-sm text-primary">{{ $member['contact'] }}</p>
             @endif
 
+            @if (! empty($member['links']))
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                    @foreach ($member['links'] as $platform => $url)
+                        <a
+                            href="{{ $url }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title="{{ ucfirst($platform) }}"
+                            aria-label="{{ $member['name'] }} — {{ ucfirst($platform) }}"
+                            class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line/60 text-muted transition-colors duration-200 hover:border-primary hover:text-primary"
+                        >
+                            <x-social-icon :platform="$platform" :label="$platform" class="h-4 w-4" />
+                        </a>
+                    @endforeach
+                </div>
+            @endif
+
             @if ($hasBio)
                 {{-- Collapsed by default: a full biography would otherwise make one
                      card far taller than its neighbours in the grid. The text keeps
