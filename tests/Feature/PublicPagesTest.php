@@ -15,7 +15,6 @@ class PublicPagesTest extends TestCase
             '/news',
             '/activities',
             '/members',
-            '/members/secretary',
             '/about',
             '/about/tariximiz',
             '/partners',
@@ -37,6 +36,43 @@ class PublicPagesTest extends TestCase
             ->assertSee('Otabek Buriev')
             ->assertSee('Nodira Umaralieva')
             ->assertDontSee('Dilshod Abdullaev');
+    }
+
+    /**
+     * Every name on the old /members/secretary page was invented, down to the
+     * president@uacjp.uz style addresses, so the page went rather than being
+     * refilled. The real officers live on /members, out of the admin panel.
+     */
+    public function test_the_invented_leadership_page_is_gone(): void
+    {
+        $this->get('/members/secretary')->assertNotFound();
+
+        $members = $this->get('/members')->assertOk();
+
+        foreach ([
+            'Alisher Usmanov',
+            'Nargiza Karimova',
+            'Rustam Rakhimov',
+            'Kamola Iskandarova',
+            'Dilshod Abdullaev',
+            'Malika Rustamova',
+            'Nilufar Ergasheva',
+            'Timur Ibragimov',
+        ] as $invented) {
+            $members->assertDontSee($invented);
+        }
+    }
+
+    /**
+     * The "Message from the President" panel carried a generic paragraph with
+     * no name, photo or signature behind it, and the club has no president.
+     */
+    public function test_the_about_page_has_no_unattributed_president_message(): void
+    {
+        $this->get('/about')->assertOk()
+            ->assertDontSee('Prezident murojaati')
+            ->assertDontSee('Message from the President')
+            ->assertDontSee('placeholder');
     }
 
     /**

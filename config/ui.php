@@ -108,8 +108,6 @@ return [
             'mission_vision_heading' => ['en' => 'Mission & Vision', 'uz' => 'Maqsad va kelajak qaraşi', 'ja' => '使命とビジョン'],
             'values_heading' => ['en' => 'Values', 'uz' => 'Qadriyatlar', 'ja' => '価値観'],
             'structure_heading' => ['en' => 'Organizational Structure', 'uz' => 'Taşkiliy tuzilma', 'ja' => '組織構造'],
-            'president_message_eyebrow' => ['en' => 'Message from the President', 'uz' => 'Prezident murojaati', 'ja' => '会長からのメッセージ'],
-            'charter_placeholder' => ['en' => 'Downloadable charter/bylaws placeholder. Replace this with a PDF link or public document when available.', 'uz' => 'Yuklab olinadigan ustav/qoidalar örniga vaqtinçalik matn. Mavjud bölganda buni PDF havolasi yoki oçiq hujjat bilan almaştiring.', 'ja' => 'ダウンロード可能な会則・規約のプレースホルダーです。準備が整い次第、PDFリンクまたは公開文書に置き換えてください。'],
         ],
 
         'history' => [
@@ -227,18 +225,6 @@ return [
             'cta_title' => ['en' => 'Want to help run the community?', 'uz' => 'Hamjamiyat faoliyatiga kömaklaşmoqçimisiz?', 'ja' => 'コミュニティの運営に関わってみませんか？'],
             'cta_description' => ['en' => 'We are always looking for members who can take on a regional or organizational role.', 'uz' => 'Hududiy yoki taşkiliy vazifani öz zimmasiga olaoladigan aʼzolarni doim izlaymiz.', 'ja' => '地域や運営の役割を担ってくださるメンバーをいつでも歓迎します。'],
             'cta_secondary' => ['en' => 'Contact us', 'uz' => 'Biz bilan boğlaniş', 'ja' => 'お問い合わせ'],
-        ],
-
-        'members_secretary' => [
-            'title' => ['en' => 'Secretary Members', 'uz' => 'Kotibiyat aʼzolari', 'ja' => '幹事メンバー'],
-            'meta' => ['en' => 'Meet the national executive board and regional secretaries of UAC Japan.', 'uz' => 'UAC Japanning milliy ijroiya kengaşi va mintaqaviy kotiblari bilan tanişing.', 'ja' => 'UAC Japanの全国執行委員会および地域幹事をご紹介します。'],
-            'hero_eyebrow' => ['en' => 'Leadership', 'uz' => 'Rahbariyat', 'ja' => 'リーダーシップ'],
-            'hero_title' => ['en' => 'Secretary members and executive board', 'uz' => 'Kotibiyat aʼzolari va ijroiya kengaşi', 'ja' => '幹事メンバーと執行委員会'],
-            'hero_description' => ['en' => 'The national and regional leadership teams guiding strategy, chapter coordination, and member support across UAC Japan.', 'uz' => 'UAC Japan böylab strategiya, bölimlar muvofiqlaşuvi va aʼzolarni qöllab-quvvatlaşni boşqaruvçi milliy va mintaqaviy rahbariyat jamoalari.', 'ja' => 'UAC Japan全体の戦略、支部連携、会員サポートを導く全国および地域のリーダーシップチーム。'],
-            'national_heading' => ['en' => 'National Executive Board', 'uz' => 'Milliy ijroiya kengaşi', 'ja' => '全国執行委員会'],
-            'national_description' => ['en' => 'Core leadership roles shaping partnerships, governance, programming, and member experience.', 'uz' => 'Hamkorlik, boşqaruv, dasturlaş va aʼzolar tajribasini şakllantiruvçi asosiy rahbarlik lavozimlari.', 'ja' => '提携、ガバナンス、プログラム運営、会員体験を形作る中核的なリーダーシップの役割。'],
-            'regional_heading' => ['en' => 'Regional Secretaries', 'uz' => 'Mintaqaviy kotiblar', 'ja' => '地域幹事'],
-            'regional_description' => ['en' => 'Regional leads coordinating local chapter activity and member support on the ground.', 'uz' => 'Mahalliy bölim faoliyati va aʼzolarni joyida qöllab-quvvatlaşni muvofiqlaştiruvçi mintaqaviy rahbarlar.', 'ja' => '現地の支部活動と会員サポートを調整する地域リーダー。'],
         ],
 
         'regions_index' => [

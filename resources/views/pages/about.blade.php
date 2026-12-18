@@ -114,8 +114,8 @@
     </section>
 
     <section class="section-shell">
-        <div class="container-shell grid gap-6 lg:grid-cols-[0.9fr,1.1fr]">
-            <div class="academic-card p-8">
+        <div class="container-shell">
+            <div class="academic-card mx-auto max-w-3xl p-8">
                 <x-i18n :text="ui('pages.about.structure_heading')" tag="h2" class="text-3xl" />
                 <ul class="mt-5 space-y-4 text-base leading-8 text-muted">
                     @foreach ($about['structure'] as $item)
@@ -125,14 +125,6 @@
                         </li>
                     @endforeach
                 </ul>
-            </div>
-
-            <div class="surface-panel p-8">
-                <x-i18n :text="ui('pages.about.president_message_eyebrow')" tag="span" class="eyebrow" />
-                <x-i18n :text="$about['president_message']" tag="p" class="mt-5 text-lg leading-9 text-primary" />
-                <div class="mt-8 rounded-2xl border border-dashed border-line px-5 py-4 text-sm text-muted">
-                    <x-i18n :text="ui('pages.about.charter_placeholder')" />
-                </div>
             </div>
         </div>
     </section>

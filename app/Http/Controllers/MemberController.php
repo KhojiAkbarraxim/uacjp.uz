@@ -23,13 +23,4 @@ class MemberController extends Controller
             'staff' => $byType('Staff'),
         ]);
     }
-
-    public function secretary()
-    {
-        return view('pages.members.secretary', [
-            'pageTitle' => ui('pages.members_secretary.title'),
-            'metaDescription' => ui('pages.members_secretary.meta'),
-            'leaders' => config('uac.secretary_members'),
-        ]);
-    }
 }
