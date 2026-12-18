@@ -30,6 +30,9 @@ class NewsRequest extends FormRequest
             'slug' => ['required', 'string', 'max:255', Rule::unique('news', 'slug')->ignore($this->article())],
             'date' => ['required', 'date'],
             'thumbnail_file' => Images::rules(),
+            // Which chapters the article belongs to; a joint meeting has several.
+            'regions' => ['nullable', 'array'],
+            'regions.*' => ['integer', Rule::exists('regions', 'id')],
             'gallery_images' => ['nullable', 'array', $this->galleryCountRule()],
             'gallery_images.*' => Images::rules(),
             'delete_images' => ['nullable', 'array'],

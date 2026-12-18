@@ -64,36 +64,76 @@
         </div>
     </section>
 
-    <section class="section-shell">
-        <div class="container-shell grid gap-10 lg:grid-cols-[1.05fr,0.95fr]">
-            <div class="space-y-6">
-                <x-section-title
-                    :eyebrow="ui('pages.regions_show.local_activities_eyebrow')"
-                    :title="ui('pages.regions_show.local_activities_title')"
-                    :description="ui('pages.regions_show.local_activities_description')"
-                />
-
-                <div class="space-y-5">
-                    @foreach ($region['activities'] as $activity)
-                        <article class="academic-card p-6">
-                            <div class="mb-3 flex flex-wrap items-center gap-2">
-                                <x-i18n :text="$activity['date']" tag="span" class="eyebrow" />
-                            </div>
-                            <x-i18n :text="$activity['title']" tag="h3" class="text-2xl" />
-                            <x-i18n :text="$activity['description']" tag="p" class="mt-3 text-sm leading-7 text-muted" />
-                        </article>
-                    @endforeach
+    {{-- What actually happened in this chapter. Each entry is the same card the
+         news index uses, so it links to the same article page; the rail and the
+         year headings are the only thing this section adds. --}}
+    <section class="section-shell" id="tadbirlar">
+        <div class="container-shell space-y-8">
+            <div class="flex flex-wrap items-end justify-between gap-6">
+                <div class="max-w-2xl">
+                    <x-i18n :text="ui('pages.regions_show.events_eyebrow')" tag="span" class="eyebrow" />
+                    <x-i18n :text="ui('pages.regions_show.events_title')" tag="h2" class="mt-4 text-3xl sm:text-4xl" />
+                    <x-i18n :text="ui('pages.regions_show.events_description')" tag="p" class="mt-3 text-base leading-8 text-muted" />
                 </div>
+
+                @if ($regionNews)
+                    <div class="flex items-end gap-8">
+                        <div>
+                            <p class="font-display text-4xl text-primary">{{ count($regionNews) }}</p>
+                            <x-i18n :text="ui('pages.regions_show.events_stat_total')" tag="p" class="mt-1 text-xs uppercase tracking-[0.2em] text-muted" />
+                        </div>
+                        @php $years = collect($regionNews)->pluck('year')->filter()->unique(); @endphp
+                        @if ($years->count() > 1)
+                            <div>
+                                <p class="font-display text-4xl text-primary">{{ $years->min() }}&ndash;{{ $years->max() }}</p>
+                                <x-i18n :text="ui('pages.regions_show.events_stat_span')" tag="p" class="mt-1 text-xs uppercase tracking-[0.2em] text-muted" />
+                            </div>
+                        @endif
+                    </div>
+                @endif
             </div>
 
-            <div class="space-y-6">
+            @forelse (collect($regionNews)->groupBy('year') as $year => $items)
+                <div class="relative pl-8 sm:pl-12">
+                    {{-- The rail runs the height of the year, with the year itself
+                         sitting on it as the first marker. --}}
+                    <span class="absolute left-[7px] top-3 bottom-0 w-px bg-gradient-to-b from-secondary via-line to-transparent sm:left-[11px]" aria-hidden="true"></span>
+
+                    <div class="relative mb-5">
+                        <span class="absolute -left-8 top-1 flex h-4 w-4 items-center justify-center rounded-full border-2 border-secondary bg-surface sm:-left-12" aria-hidden="true"></span>
+                        <p class="font-display text-2xl text-primary">{{ $year }}</p>
+                    </div>
+
+                    <div class="space-y-5">
+                        @foreach ($items as $article)
+                            <div class="relative">
+                                <span class="absolute -left-8 top-8 h-2.5 w-2.5 rounded-full bg-line sm:-left-12 sm:top-10" aria-hidden="true"></span>
+                                <x-news-card :news="$article" />
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @empty
+                {{-- An honest empty state: no chapter gets invented activity. --}}
+                <div class="academic-card border-dashed p-10 text-center">
+                    <x-i18n :text="ui('pages.regions_show.events_empty_title')" tag="h3" class="text-2xl" />
+                    <x-i18n :text="ui('pages.regions_show.events_empty_body')" tag="p" class="mx-auto mt-3 max-w-xl text-sm leading-7 text-muted" />
+                    <x-i18n :text="ui('pages.regions_show.events_empty_cta')" tag="a" href="{{ route('contact') }}" class="btn-primary mt-6" />
+                </div>
+            @endforelse
+        </div>
+    </section>
+
+    <section class="section-shell bg-white/45">
+        <div class="container-shell">
+            <div class="grid gap-10 lg:grid-cols-[0.8fr,1.2fr]">
                 <x-section-title
                     :eyebrow="ui('pages.regions_show.leadership_eyebrow')"
                     :title="ui('pages.regions_show.leadership_title')"
                     :description="ui('pages.regions_show.leadership_description')"
                 />
 
-                <div class="space-y-5">
+                <div class="grid gap-5 sm:grid-cols-2">
                     @foreach ($region['secretaries'] as $leader)
                         <x-member-card :member="$leader" compact />
                     @endforeach
@@ -102,27 +142,9 @@
         </div>
     </section>
 
-    <section class="section-shell bg-white/45">
-        <div class="container-shell grid gap-10 lg:grid-cols-[1.05fr,0.95fr]">
-            <div class="space-y-6">
-                <x-section-title
-                    :eyebrow="ui('pages.regions_show.gallery_eyebrow')"
-                    :title="ui('pages.regions_show.gallery_title')"
-                    :description="ui('pages.regions_show.gallery_description')"
-                />
-
-                <div class="grid gap-4 sm:grid-cols-3">
-                    @foreach ($region['gallery'] as $item)
-                        <div class="academic-card overflow-hidden">
-                            <div class="flex h-56 items-end bg-gradient-to-br {{ $item['tone'] }} p-5">
-                                <x-i18n :text="$item['title']" tag="p" class="text-lg font-medium text-white" />
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-
-            <div class="academic-card p-8">
+    <section class="section-shell">
+        <div class="container-shell">
+            <div class="academic-card mx-auto max-w-3xl p-8">
                 <x-i18n :text="ui('pages.regions_show.plans_heading')" tag="h2" class="text-3xl" />
                 <ul class="mt-5 space-y-4 text-base leading-8 text-muted">
                     @foreach ($region['plans'] as $plan)

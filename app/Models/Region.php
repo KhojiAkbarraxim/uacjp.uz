@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\Concerns\HasLocaleFields;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Region extends Model
@@ -33,6 +34,12 @@ class Region extends Model
         'gallery' => 'array',
         'plans' => 'array',
     ];
+
+    /** Articles about what happened in this chapter, newest first. */
+    public function news(): BelongsToMany
+    {
+        return $this->belongsToMany(News::class, 'news_region')->orderByDesc('date');
+    }
 
     public function secretaries(): HasMany
     {
@@ -63,6 +70,8 @@ class Region extends Model
                 'phone' => $this->phone,
                 'city' => $this->localeField('city'),
             ],
+            // Set by Content::regions()'s withCount; the config fallback has none.
+            'news_count' => (int) ($this->news_count ?? 0),
             'gallery' => $this->gallery ?? [],
             'plans' => $this->plans ?? [],
         ];

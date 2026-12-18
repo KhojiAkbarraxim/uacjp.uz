@@ -6,6 +6,7 @@ use App\Models\Concerns\HasLocaleFields;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class News extends Model
 {
@@ -27,6 +28,15 @@ class News extends Model
         1 => 'yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun',
         'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr',
     ];
+
+    /**
+     * The chapters this article belongs to. A meeting two chapters held
+     * together is listed on both of their region pages.
+     */
+    public function regions(): BelongsToMany
+    {
+        return $this->belongsToMany(Region::class, 'news_region')->orderBy('sort_order');
+    }
 
     /** Up to 7 photos shown on the article page, in upload order. */
     public function images()
@@ -52,6 +62,8 @@ class News extends Model
             'title' => $this->localeField('title'),
             'type' => $this->localeField('type'),
             'date' => $this->dateDict(),
+            // Plain year, for grouping on the region page.
+            'year' => optional($this->date)?->year,
             'summary' => $this->localeField('summary'),
             'body' => $this->localeField('body'),
             'thumbnail' => $this->thumbnail,
