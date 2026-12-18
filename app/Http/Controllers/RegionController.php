@@ -30,6 +30,8 @@ class RegionController extends Controller
             'pageTitle' => $region['name'],
             'metaDescription' => $metaDescription,
             'region' => $region,
+            'regionNews' => Content::regionNews($slug),
+            'regionEvents' => Content::regionEvents($slug),
         ]);
     }
 }

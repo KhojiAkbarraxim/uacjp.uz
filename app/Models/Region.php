@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\Concerns\HasLocaleFields;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Region extends Model
@@ -34,9 +35,39 @@ class Region extends Model
         'plans' => 'array',
     ];
 
+    /** Articles about what happened in this chapter, newest first. */
+    public function news(): BelongsToMany
+    {
+        return $this->belongsToMany(News::class, 'news_region')->orderByDesc('date');
+    }
+
+    /** Calendar entries tied to this chapter, newest first. */
+    public function events(): BelongsToMany
+    {
+        return $this->belongsToMany(Event::class, 'event_region')->orderByDesc('date');
+    }
+
     public function secretaries(): HasMany
     {
         return $this->hasMany(RegionSecretary::class);
+    }
+
+    /**
+     * How much this chapter has actually done, counted once per occasion.
+     * An article and a calendar entry for the same day are the same meeting,
+     * so the day is counted once; the region page drops the duplicate too.
+     */
+    public function eventsTotal(): int
+    {
+        if (! $this->relationLoaded('news') || ! $this->relationLoaded('events')) {
+            return 0;
+        }
+
+        $days = $this->news->map(fn (News $item) => optional($item->date)?->toDateString())->filter();
+
+        return $days->count() + $this->events
+            ->reject(fn (Event $event) => $days->contains(optional($event->date)?->toDateString()))
+            ->count();
     }
 
     public function toFrontendArray(): array
@@ -63,6 +94,7 @@ class Region extends Model
                 'phone' => $this->phone,
                 'city' => $this->localeField('city'),
             ],
+            'events_count' => $this->eventsTotal(),
             'gallery' => $this->gallery ?? [],
             'plans' => $this->plans ?? [],
         ];

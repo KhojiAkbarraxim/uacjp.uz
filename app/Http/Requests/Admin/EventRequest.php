@@ -23,6 +23,9 @@ class EventRequest extends FormRequest
         return [
             'date' => ['required', 'date'],
             'thumbnail_file' => Images::rules(),
+            // Which chapters this belongs to; none means a club-wide event.
+            'regions' => ['nullable', 'array'],
+            'regions.*' => ['integer', Rule::exists('regions', 'id')],
             'gallery_images' => ['nullable', 'array', $this->galleryCountRule()],
             'gallery_images.*' => Images::rules(),
             'delete_images' => ['nullable', 'array'],

@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\Concerns\HandlesImageUploads;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\NewsRequest;
 use App\Models\News;
+use App\Models\Region;
 use App\Support\Locales;
 use Illuminate\Http\Request;
 
@@ -33,12 +34,16 @@ class NewsController extends Controller
 
     public function create()
     {
-        return view('admin.news.create', ['news' => new News(['date' => today()])]);
+        return view('admin.news.create', [
+            'news' => new News(['date' => today()]),
+            'regions' => Region::orderBy('sort_order')->get(),
+        ]);
     }
 
     public function store(NewsRequest $request)
     {
         $news = News::create($this->payload($request));
+        $news->regions()->sync($request->input('regions', []));
         $this->syncGalleryImages($request, $news, 'news');
 
         return redirect()->route('admin.news.index')
@@ -47,12 +52,16 @@ class NewsController extends Controller
 
     public function edit(News $news)
     {
-        return view('admin.news.edit', compact('news'));
+        return view('admin.news.edit', [
+            'news' => $news->load('regions'),
+            'regions' => Region::orderBy('sort_order')->get(),
+        ]);
     }
 
     public function update(NewsRequest $request, News $news)
     {
         $news->update($this->payload($request, $news));
+        $news->regions()->sync($request->input('regions', []));
         $this->syncGalleryImages($request, $news, 'news');
 
         return redirect()->route('admin.news.index')
@@ -73,7 +82,7 @@ class NewsController extends Controller
     {
         $data = $request->validated();
 
-        unset($data['thumbnail_file'], $data['gallery_images'], $data['delete_images']);
+        unset($data['thumbnail_file'], $data['gallery_images'], $data['delete_images'], $data['regions']);
         $data['thumbnail'] = $this->storeImage($request, 'thumbnail_file', 'news', $news?->thumbnail);
 
         return $data;

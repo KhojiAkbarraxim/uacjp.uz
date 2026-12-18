@@ -24,7 +24,7 @@ class Content
     {
         return self::fromTable(
             Region::class,
-            fn () => Region::with('secretaries')->orderBy('sort_order')->get()
+            fn () => Region::with(['secretaries', 'news', 'events'])->orderBy('sort_order')->get()
                 ->mapWithKeys(fn (Region $region) => [$region->slug => $region->toFrontendArray()])
                 ->all(),
             fn () => config('uac.regions', []),
@@ -34,6 +34,19 @@ class Content
     public static function region(string $slug): ?array
     {
         return self::regions()[$slug] ?? null;
+    }
+
+    /**
+     * Everything published about what happened in one chapter, newest first.
+     * Each entry is an ordinary news array, so the region page renders them
+     * with the same card the news index uses and links to the same article.
+     *
+     * @return array<int, array>
+     */
+    public static function regionNews(string $slug): array
+    {
+        return self::safely(fn () => Region::where('slug', $slug)->first()
+            ?->news()->with('images')->get()->map->toFrontendArray()->all() ?? [], []);
     }
 
     public static function events(): array
@@ -101,6 +114,19 @@ class Content
             fn () => Member::orderBy('sort_order')->orderBy('name')->get()->map->toFrontendArray()->all(),
             fn () => config('uac.members', []),
         );
+    }
+
+    /**
+     * One chapter's calendar entries. The region page drops the ones that a
+     * published article already covers, so a meeting written up as news is not
+     * listed twice.
+     *
+     * @return array<int, array>
+     */
+    public static function regionEvents(string $slug): array
+    {
+        return self::safely(fn () => Region::where('slug', $slug)->first()
+            ?->events()->with('images')->get()->map->toFrontendArray()->all() ?? [], []);
     }
 
     public static function contactEmail(): string
