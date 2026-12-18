@@ -616,21 +616,6 @@ return [
         ],
     ],
 
-    'secretary_members' => [
-        'national' => [
-            ['name' => 'Dr. Alisher Usmanov', 'role' => ['en' => 'President', 'uz' => 'Prezident', 'ja' => '会長'], 'affiliation' => ['en' => 'The University of Tokyo', 'uz' => 'Tokio universiteti', 'ja' => '東京大学'], 'field' => ['en' => 'Applied Physics', 'uz' => 'Amaliy fizika', 'ja' => '応用物理学'], 'contact' => 'president@uacjp.uz'],
-            ['name' => 'Nargiza Karimova', 'role' => ['en' => 'Vice President', 'uz' => 'Vitse-prezident', 'ja' => '副会長'], 'affiliation' => ['en' => 'Kyoto University', 'uz' => 'Kioto universiteti', 'ja' => '京都大学'], 'field' => ['en' => 'International Relations', 'uz' => 'Xalqaro munosabatlar', 'ja' => '国際関係学'], 'contact' => 'vicepresident@uacjp.uz'],
-            ['name' => 'Rustam Rakhimov', 'role' => ['en' => 'Secretary General', 'uz' => 'Boş kotib', 'ja' => '事務局長'], 'affiliation' => ['en' => 'Osaka University', 'uz' => 'Osaka universiteti', 'ja' => '大阪大学'], 'field' => ['en' => 'Computer Science', 'uz' => 'Kompyuter fanlari', 'ja' => 'コンピュータサイエンス'], 'contact' => 'secretary@uacjp.uz'],
-            ['name' => 'Kamola Iskandarova', 'role' => ['en' => 'Treasurer', 'uz' => 'Xazinaçi', 'ja' => '会計担当'], 'affiliation' => ['en' => 'Nagoya University', 'uz' => 'Nagoya universiteti', 'ja' => '名古屋大学'], 'field' => ['en' => 'Economics', 'uz' => 'Iqtisodiyot', 'ja' => '経済学'], 'contact' => 'treasurer@uacjp.uz'],
-        ],
-        'regional' => [
-            ['name' => 'Dilshod Abdullaev', 'role' => ['en' => 'Kanto Secretary', 'uz' => 'Kanto kotibi', 'ja' => '関東幹事'], 'affiliation' => ['en' => 'Waseda University', 'uz' => 'Vaseda universiteti', 'ja' => '早稲田大学'], 'field' => ['en' => 'Computer Science', 'uz' => 'Kompyuter fanlari', 'ja' => 'コンピュータサイエンス'], 'contact' => 'kanto@uacjp.uz'],
-            ['name' => 'Malika Rustamova', 'role' => ['en' => 'Kansai Secretary', 'uz' => 'Kansai kotibi', 'ja' => '関西幹事'], 'affiliation' => ['en' => 'Kobe University', 'uz' => 'Kobe universiteti', 'ja' => '神戸大学'], 'field' => ['en' => 'Education Policy', 'uz' => 'Taʼlim siyosati', 'ja' => '教育政策'], 'contact' => 'kansai@uacjp.uz'],
-            ['name' => 'Nilufar Ergasheva', 'role' => ['en' => 'Chubu Secretary', 'uz' => 'Çubu kotibi', 'ja' => '中部幹事'], 'affiliation' => ['en' => 'Nagoya University', 'uz' => 'Nagoya universiteti', 'ja' => '名古屋大学'], 'field' => ['en' => 'Materials Science', 'uz' => 'Materialşunoslik', 'ja' => '材料科学'], 'contact' => 'chubu@uacjp.uz'],
-            ['name' => 'Timur Ibragimov', 'role' => ['en' => 'Kyushu Secretary', 'uz' => 'Kyuşu kotibi', 'ja' => '九州幹事'], 'affiliation' => ['en' => 'Kyushu University', 'uz' => 'Kyuşu universiteti', 'ja' => '九州大学'], 'field' => ['en' => 'Mechanical Engineering', 'uz' => 'Mexanika muhandisligi', 'ja' => '機械工学'], 'contact' => 'kyushu@uacjp.uz'],
-        ],
-    ],
-
     'about' => [
         'intro' => [
             'title' => [
@@ -730,11 +715,6 @@ return [
             ['en' => 'National Executive Board coordinating strategy and partnerships', 'uz' => 'Strategiya va hamkorlikni muvofiqlaştiruvçi Milliy Ijroiya Kengaşi', 'ja' => '戦略とパートナーシップを統括する全国執行委員会'],
             ['en' => 'Regional chapters responding to local member needs', 'uz' => 'Mahalliy aʼzolar ehtiyojlariga javob beruvçi mintaqaviy bölimlar', 'ja' => '地域メンバーのニーズに応える地域支部'],
             ['en' => 'Activity leads focused on research, events, and communications', 'uz' => 'Tadqiqot, tadbirlar va aloqalarga eʼtibor qaratgan faoliyat rahbarlari', 'ja' => '研究・イベント・広報を担当する活動リーダー'],
-        ],
-        'president_message' => [
-            'en' => 'UAC Japan exists to make every Uzbek scholar in Japan feel connected, visible, and supported. We are building a community that values rigorous scholarship, practical mentorship, and long-term partnerships that benefit both our members and the wider academic ecosystem.',
-            'uz' => 'UAC Japan Yaponiyadagi har bir özbek olimini boğlangan, körinadigan va qöllab-quvvatlangan his qildiriş uçun mavjud. Biz qatʼiy ilmiylik, amaliy murabbiylik va aʼzolarimiz hamda kengroq ilmiy ekotizimga foyda keltiradigan uzoq muddatli hamkorlikni qadrlaydigan hamjamiyat qurmoqdamiz.',
-            'ja' => 'UAC Japanは、日本のすべてのウズベキスタン人研究者がつながりを感じ、可視化され、支援されるために存在します。私たちは、厳密な学術性、実践的なメンタリング、そしてメンバーと学術エコシステム全体の両方に利益をもたらす長期的なパートナーシップを重視するコミュニティを築いています。',
         ],
     ],
 
