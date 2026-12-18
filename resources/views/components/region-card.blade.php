@@ -36,11 +36,11 @@
         <div class="flex flex-wrap gap-2">
             <x-i18n :text="$region['locations']" tag="span" class="chip" />
             <x-i18n :text="$region['members_count']" tag="span" class="chip" />
-            @if (($region['news_count'] ?? 0) > 0)
+            @if (($region['events_count'] ?? 0) > 0)
                 {{-- Counted, not invented: one chip per article tied to this chapter. --}}
-                <span data-events-count="{{ $region['news_count'] }}" class="inline-flex items-center gap-1.5 rounded-full border border-primary/15 bg-primary/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+                <span data-events-count="{{ $region['events_count'] }}" class="inline-flex items-center gap-1.5 rounded-full border border-primary/15 bg-primary/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
                     <span class="h-1.5 w-1.5 rounded-full bg-secondary"></span>
-                    {{ $region['news_count'] }} <x-i18n :text="ui('pages.regions_index.events_chip')" tag="span" />
+                    {{ $region['events_count'] }} <x-i18n :text="ui('pages.regions_index.events_chip')" tag="span" />
                 </span>
             @endif
         </div>

@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\Concerns\HasLocaleFields;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Event extends Model
 {
@@ -21,6 +22,12 @@ class Event extends Model
         'date' => 'date',
         'is_past' => 'boolean',
     ];
+
+    /** The chapters this event belongs to; empty means a club-wide event. */
+    public function regions(): BelongsToMany
+    {
+        return $this->belongsToMany(Region::class, 'event_region')->orderBy('sort_order');
+    }
 
     /** Up to 7 photos shown alongside the event, in upload order. */
     public function images()

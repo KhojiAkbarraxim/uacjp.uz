@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Event;
 use App\Models\News;
 use App\Models\Region;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -29,6 +30,16 @@ class RegionEventsTest extends TestCase
             'title_en' => $title, 'title_uz' => $title,
             'date' => $date,
             'summary_uz' => 'Qisqaça mazmun.',
+        ]);
+    }
+
+    private function event(string $title, string $date): Event
+    {
+        return Event::create([
+            'title_en' => $title, 'title_uz' => $title,
+            'date' => $date,
+            'location_en' => 'Tokyo', 'location_uz' => 'Tokio',
+            'type_en' => 'Meetup', 'type_uz' => 'Uçraşuv',
         ]);
     }
 
@@ -90,6 +101,46 @@ class RegionEventsTest extends TestCase
         $html = $page->getContent();
         $this->assertSame(1, substr_count($html, 'data-events-count="3"'));
         $this->assertSame(1, substr_count($html, 'data-events-count='));
+    }
+
+    public function test_calendar_entries_are_listed_on_the_region_page(): void
+    {
+        $kanto = $this->region('kanto', 'UAC Kanto');
+        $this->event('Zakovat oyini', '2025-06-14')->regions()->sync([$kanto->id]);
+
+        $this->get('/regions/kanto')->assertOk()->assertSee('Zakovat oyini');
+    }
+
+    /**
+     * A meeting written up as an article and also sitting in the calendar is
+     * one occasion, so the page shows the richer, linkable article only.
+     */
+    public function test_a_calendar_entry_an_article_already_covers_is_not_repeated(): void
+    {
+        $kanto = $this->region('kanto', 'UAC Kanto');
+
+        $this->article('elcixonada-ucrasuv', 'Elçixonada uçraşuv', '2026-04-11')
+            ->regions()->sync([$kanto->id]);
+        $this->event('Elchixona tadbiri (kalendar)', '2026-04-11')->regions()->sync([$kanto->id]);
+
+        $page = $this->get('/regions/kanto')->assertOk();
+
+        $page->assertSee('Elçixonada uçraşuv', false)
+            ->assertDontSee('Elchixona tadbiri (kalendar)');
+
+        // One occasion, counted once.
+        $this->assertSame(1, substr_count($this->get('/regions')->getContent(), 'data-events-count="1"'));
+    }
+
+    public function test_a_future_event_is_shown_as_upcoming_not_in_the_timeline(): void
+    {
+        $kanto = $this->region('kanto', 'UAC Kanto');
+        $this->event('Kelgusi anjuman', now()->addMonths(2)->toDateString())->regions()->sync([$kanto->id]);
+
+        $this->get('/regions/kanto')->assertOk()
+            ->assertSee('Kelgusi anjuman')
+            ->assertSee('Bu bölimda kelgusi tadbirlar', false)
+            ->assertDontSee('Bu hududda hali tadbir ötkazilmagan', false);
     }
 
     public function test_articles_are_grouped_newest_year_first(): void

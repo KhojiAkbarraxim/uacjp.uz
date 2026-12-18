@@ -246,6 +246,7 @@ return [
             'events_eyebrow' => ['en' => 'Chapter history', 'uz' => 'Bölim tarixi', 'ja' => '支部のあゆみ'],
             'events_title' => ['en' => 'What has happened here', 'uz' => 'Bu yerda ötkazilgan tadbirlar', 'ja' => 'この地域で開かれた催し'],
             'events_description' => ['en' => 'Every meeting, seminar and gathering this chapter has held, newest first. Open any of them to read the full account.', 'uz' => 'Bölim ötkazgan barça uçraşuv, seminar va yiğilişlar — eng yangisidan boşlab. Har birini oçib, toliq hikoyasini öqişingiz mumkin.', 'ja' => 'この支部がこれまでに開いた会合・セミナー・集まりを新しい順に掲載しています。それぞれを開くと詳しい記録をご覧いただけます。'],
+            'events_upcoming_heading' => ['en' => 'Coming up in this chapter', 'uz' => 'Bu bölimda kelgusi tadbirlar', 'ja' => 'この支部の今後の予定'],
             'events_stat_total' => ['en' => 'Events', 'uz' => 'Tadbir', 'ja' => '催し'],
             'events_stat_span' => ['en' => 'Active since', 'uz' => 'Faoliyat davri', 'ja' => '活動期間'],
             'events_empty_title' => ['en' => 'No events have been held here yet', 'uz' => 'Bu hududda hali tadbir ötkazilmagan', 'ja' => 'この地域ではまだ催しが開かれていません'],

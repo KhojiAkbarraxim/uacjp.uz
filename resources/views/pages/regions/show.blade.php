@@ -69,6 +69,31 @@
          year headings are the only thing this section adds. --}}
     <section class="section-shell" id="tadbirlar">
         <div class="container-shell space-y-8">
+            @php
+                // An article and a calendar entry for the same meeting would read
+                // as two events, so a calendar entry whose date an article already
+                // covers is dropped and the richer, linkable article kept.
+                $coveredDays = collect($regionNews)
+                    ->map(fn ($a) => $a['year'] ? \Carbon\Carbon::parse($a['date']['en'] ?? null)->toDateString() : null)
+                    ->filter()->all();
+
+                $calendar = collect($regionEvents)->map(fn ($e) => $e + ['kind' => 'event'])
+                    ->reject(fn ($e) => in_array(\Carbon\Carbon::parse($e['date'])->toDateString(), $coveredDays, true));
+
+                [$upcoming, $pastEvents] = $calendar->partition(fn ($e) => \Carbon\Carbon::parse($e['date'])->isFuture());
+
+                $timeline = collect($regionNews)->map(fn ($a) => $a + ['kind' => 'article'])
+                    ->concat($pastEvents)
+                    ->sortByDesc(fn ($i) => $i['kind'] === 'article'
+                        ? (\Carbon\Carbon::parse($i['date']['en'] ?? '1970-01-01')->timestamp)
+                        : \Carbon\Carbon::parse($i['date'])->timestamp)
+                    ->values();
+
+                $byYear = $timeline->groupBy(fn ($i) => $i['kind'] === 'article'
+                    ? $i['year']
+                    : (int) \Carbon\Carbon::parse($i['date'])->year);
+            @endphp
+
             <div class="flex flex-wrap items-end justify-between gap-6">
                 <div class="max-w-2xl">
                     <x-i18n :text="ui('pages.regions_show.events_eyebrow')" tag="span" class="eyebrow" />
@@ -76,13 +101,13 @@
                     <x-i18n :text="ui('pages.regions_show.events_description')" tag="p" class="mt-3 text-base leading-8 text-muted" />
                 </div>
 
-                @if ($regionNews)
+                @if ($timeline->isNotEmpty() || $upcoming->isNotEmpty())
                     <div class="flex items-end gap-8">
                         <div>
-                            <p class="font-display text-4xl text-primary">{{ count($regionNews) }}</p>
+                            <p class="font-display text-4xl text-primary">{{ $timeline->count() + $upcoming->count() }}</p>
                             <x-i18n :text="ui('pages.regions_show.events_stat_total')" tag="p" class="mt-1 text-xs uppercase tracking-[0.2em] text-muted" />
                         </div>
-                        @php $years = collect($regionNews)->pluck('year')->filter()->unique(); @endphp
+                        @php $years = $byYear->keys()->filter(); @endphp
                         @if ($years->count() > 1)
                             <div>
                                 <p class="font-display text-4xl text-primary">{{ $years->min() }}&ndash;{{ $years->max() }}</p>
@@ -93,10 +118,17 @@
                 @endif
             </div>
 
-            @forelse (collect($regionNews)->groupBy('year') as $year => $items)
+            @if ($upcoming->isNotEmpty())
+                <div class="space-y-3">
+                    <x-i18n :text="ui('pages.regions_show.events_upcoming_heading')" tag="h3" class="text-xl" />
+                    @foreach ($upcoming->sortBy('date') as $event)
+                        <x-event-row :event="$event" />
+                    @endforeach
+                </div>
+            @endif
+
+            @forelse ($byYear as $year => $items)
                 <div class="relative pl-8 sm:pl-12">
-                    {{-- The rail runs the height of the year, with the year itself
-                         sitting on it as the first marker. --}}
                     <span class="absolute left-[7px] top-3 bottom-0 w-px bg-gradient-to-b from-secondary via-line to-transparent sm:left-[11px]" aria-hidden="true"></span>
 
                     <div class="relative mb-5">
@@ -105,21 +137,27 @@
                     </div>
 
                     <div class="space-y-5">
-                        @foreach ($items as $article)
+                        @foreach ($items as $item)
                             <div class="relative">
                                 <span class="absolute -left-8 top-8 h-2.5 w-2.5 rounded-full bg-line sm:-left-12 sm:top-10" aria-hidden="true"></span>
-                                <x-news-card :news="$article" />
+                                @if ($item['kind'] === 'article')
+                                    <x-news-card :news="$item" />
+                                @else
+                                    <x-event-row :event="$item" />
+                                @endif
                             </div>
                         @endforeach
                     </div>
                 </div>
             @empty
-                {{-- An honest empty state: no chapter gets invented activity. --}}
-                <div class="academic-card border-dashed p-10 text-center">
-                    <x-i18n :text="ui('pages.regions_show.events_empty_title')" tag="h3" class="text-2xl" />
-                    <x-i18n :text="ui('pages.regions_show.events_empty_body')" tag="p" class="mx-auto mt-3 max-w-xl text-sm leading-7 text-muted" />
-                    <x-i18n :text="ui('pages.regions_show.events_empty_cta')" tag="a" href="{{ route('contact') }}" class="btn-primary mt-6" />
-                </div>
+                @if ($upcoming->isEmpty())
+                    {{-- An honest empty state: no chapter gets invented activity. --}}
+                    <div class="academic-card border-dashed p-10 text-center">
+                        <x-i18n :text="ui('pages.regions_show.events_empty_title')" tag="h3" class="text-2xl" />
+                        <x-i18n :text="ui('pages.regions_show.events_empty_body')" tag="p" class="mx-auto mt-3 max-w-xl text-sm leading-7 text-muted" />
+                        <x-i18n :text="ui('pages.regions_show.events_empty_cta')" tag="a" href="{{ route('contact') }}" class="btn-primary mt-6" />
+                    </div>
+                @endif
             @endforelse
         </div>
     </section>
