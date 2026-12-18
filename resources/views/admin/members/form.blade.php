@@ -38,6 +38,24 @@
         </fieldset>
 
         <fieldset class="admin-fieldset">
+            <legend>Contact links</legend>
+            <p class="admin-hint">Optional. Each link filled in here appears as an icon on the member's card on the Members page. Paste the full address, including https://</p>
+            <div class="grid gap-4 sm:grid-cols-3">
+                @foreach ([
+                    'facebook_url' => ['Facebook', 'https://facebook.com/username'],
+                    'instagram_url' => ['Instagram', 'https://instagram.com/username'],
+                    'telegram_url' => ['Telegram', 'https://t.me/username'],
+                ] as $field => [$label, $placeholder])
+                    <div>
+                        <label class="admin-label" for="{{ $field }}">{{ $label }}</label>
+                        <input id="{{ $field }}" name="{{ $field }}" type="url" class="form-input"
+                               placeholder="{{ $placeholder }}" value="{{ old($field, $member->{$field}) }}">
+                    </div>
+                @endforeach
+            </div>
+        </fieldset>
+
+        <fieldset class="admin-fieldset">
             <legend>Directory filters</legend>
             <x-admin.locale-input name="field" label="Academic field" :model="$member" />
             <x-admin.locale-input name="region" label="Region" :model="$member" />
